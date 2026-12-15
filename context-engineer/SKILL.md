@@ -1,4 +1,3 @@
-
 ---
 name: context-engineer
 description: Analyze, organize, compress, preserve and retrieve information from long conversations, documents and agent task histories. Use when managing context windows, building agent memory, preparing context for long-running tasks, or reducing token consumption.
