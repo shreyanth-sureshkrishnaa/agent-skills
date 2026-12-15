@@ -1,0 +1,115 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Memory Record",
+    "type": "object",
+    "required": [
+        "id",
+        "memory_type",
+        "content",
+        "evidence_status",
+        "lifecycle_status"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "minLength": 1
+        },
+        "memory_type": {
+            "enum": [
+                "working",
+                "episodic",
+                "semantic",
+                "procedural"
+            ]
+        },
+        "content": {
+            "type": "string",
+            "minLength": 1
+        },
+        "evidence_status": {
+            "enum": [
+                "confirmed",
+                "observed",
+                "inferred",
+                "hypothesis",
+                "unknown",
+                "contradicted"
+            ]
+        },
+        "lifecycle_status": {
+            "enum": [
+                "candidate",
+                "active",
+                "superseded",
+                "expired",
+                "archived"
+            ]
+        },
+        "source": {
+            "type": [
+                "object",
+                "null"
+            ],
+            "properties": {
+                "source_type": {
+                    "type": "string"
+                },
+                "source_id": {
+                    "type": "string"
+                },
+                "location": {
+                    "type": "string"
+                },
+                "speaker": {
+                    "type": "string"
+                },
+                "excerpt": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "updated_at": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "valid_until": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "date-time"
+        },
+        "confidence": {
+            "type": [
+                "number",
+                "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+        },
+        "supersedes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "related_ids": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "tags": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "additionalProperties": false
+}

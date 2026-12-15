@@ -1,0 +1,104 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Compression Report",
+    "type": "object",
+    "required": [
+        "original_tokens",
+        "compressed_tokens",
+        "tokenizer",
+        "preservation_evaluation",
+        "lost_information",
+        "contradictions",
+        "warnings"
+    ],
+    "properties": {
+        "original_tokens": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "minimum": 0
+        },
+        "compressed_tokens": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "minimum": 0
+        },
+        "tokenizer": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "compression_ratio": {
+            "type": [
+                "number",
+                "null"
+            ],
+            "minimum": 0
+        },
+        "preservation_evaluation": {
+            "type": "object",
+            "required": [
+                "method",
+                "score",
+                "status"
+            ],
+            "properties": {
+                "method": {
+                    "type": "string"
+                },
+                "score": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                },
+                "status": {
+                    "enum": [
+                        "measured",
+                        "qualitative",
+                        "not_evaluated"
+                    ]
+                },
+                "notes": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false
+        },
+        "lost_information": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "contradictions": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "warnings": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "preserved_critical_items": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time"
+        }
+    },
+    "additionalProperties": false
+}

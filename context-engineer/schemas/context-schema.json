@@ -1,0 +1,132 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Context Package",
+    "type": "object",
+    "required": [
+        "objective",
+        "facts",
+        "decisions",
+        "constraints",
+        "pending_tasks",
+        "uncertainties"
+    ],
+    "properties": {
+        "objective": {
+            "type": "string"
+        },
+        "facts": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/contextItem"
+            }
+        },
+        "decisions": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/contextItem"
+            }
+        },
+        "constraints": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/contextItem"
+            }
+        },
+        "pending_tasks": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/contextItem"
+            }
+        },
+        "uncertainties": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/contextItem"
+            }
+        },
+        "relevant_sources": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "token_measurement": {
+            "$ref": "#/$defs/tokenMeasurement"
+        }
+    },
+    "$defs": {
+        "contextItem": {
+            "type": "object",
+            "required": [
+                "content",
+                "status"
+            ],
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "status": {
+                    "enum": [
+                        "confirmed",
+                        "observed",
+                        "inferred",
+                        "hypothesis",
+                        "unknown",
+                        "contradicted"
+                    ]
+                },
+                "source": {
+                    "type": "string"
+                },
+                "timestamp": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "related_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            },
+            "additionalProperties": false
+        },
+        "tokenMeasurement": {
+            "type": "object",
+            "required": [
+                "tokenizer",
+                "original_tokens",
+                "compressed_tokens"
+            ],
+            "properties": {
+                "tokenizer": {
+                    "type": "string"
+                },
+                "original_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "compressed_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "compression_ratio": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "minimum": 0
+                },
+                "measured": {
+                    "type": "boolean"
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}
